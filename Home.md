@@ -3,7 +3,7 @@ Welcome to the SIPTorch wiki!
 Below is the directory structure of this wiki to help you navigate:
 - [Tool Setup](Setup)
   - [Requirements](Setup#requirements)
-  - [Dependencies Setup](Setup#dependencies-setup)
+  - [Dependency Setup](Setup#dependency-setup)
   - [Tool installation](Setup#tool-installation)
 - [Usage Instructions](Usage)
 - [For Developers](For-Developers)
