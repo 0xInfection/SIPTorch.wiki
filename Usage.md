@@ -90,11 +90,21 @@ Usage:
 ### Specifying output directory
 Flag: `-o` | `--output`
 
-SIPTorch generates a detailed report containing the summary of SIP requests and responses while the tool was running. This flag lets you specify a directory where you want the output to be stored. If a non-existent directory is specified, it creates those directories. By default it creates a folder named `siptorch-output/` in your current working dir and puts the report in it.
+SIPTorch generates a detailed report containing the summary of SIP requests and responses while the tool was running. This flag lets you specify a directory where you want the output to be stored. If a non-existent directory is specified, it creates those directories. By default it creates a folder named `siptorch-output/` in your current working directory and puts the report in it.
 
 Usage:
 ```
 ./siptorch.py [options] -o /home/user/asterisk-report/
+```
+
+### Specifying custom user-agent
+Flag: `--user-agent`
+
+Helps you to specify a custom user-agent to send with all requests. In case your setup has whitelisted user-agent strings for which it accepts connections, this is the resort to apply to.
+
+Usage:
+```bash
+./siptorch.py [options] --user-agent 'MySuperSIPClient/0.1'
 ```
 
 ### Specifying delay between consecutive requests
@@ -117,7 +127,17 @@ Usage:
 ./siptorch.py [options] --timeout 10
 ```
 
-### Specifying verbosity
+### Using random user-agents
+Flag: `--spoof-ua`
+
+Using random user-agents often fun and used to experimental purposes. Usually its useful for cases where an entity responds differently for a few specific user-agents.
+
+Usage: 
+```
+./siptorch.py [options] --spoof-ua
+```
+
+### Increasing verbosity
 Flag: `-v` | `--verbose`
 
 If you're a curious guy just like me, and want to know what goes on under the hood with this tool, you're welcome to use this switch. Multiple `-v`s will increase the verbosity.
@@ -127,4 +147,27 @@ Usage:
 ./siptorch.py [options] -vvv
 ```
 
-### 
+### Decreasing verbosity
+Flag: `-q` | `--quiet`
+
+If you do not want any verbose output while the tool is running and just interested in the report, this is switch you want. It decreases the verbosity to the lowest level possible which only sticks to error messages.
+
+Usage:
+```
+./siptorch.py [options] --quiet
+```
+
+### Displaying tool information
+Flag: `-V` | `--version`
+
+This flag displays the license and version number and then exits.
+
+Usage:
+```
+./siptorch.py --version
+```
+
+### Building modules cache
+Flag: `--build-cache` 
+
+After addition of a new module, you will need to update the [`modules.json`](https://github.com/0xInfection/SIPTorch/blob/master/libs/modules.json) file. Simply run the command with this argument after placing your new module within the modules folder. That will automatically update the index. For more info on writing modules see [here](For-Developers).
