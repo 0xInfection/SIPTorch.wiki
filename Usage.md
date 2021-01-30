@@ -171,3 +171,8 @@ Usage:
 Flag: `--build-cache` 
 
 After addition of a new module, you will need to update the [`modules.json`](https://github.com/0xInfection/SIPTorch/blob/master/libs/modules.json) file. Simply run the command with this argument after placing your new module within the modules folder. That will automatically update the index. For more info on writing modules see [here](For-Developers).
+
+Usage:
+```
+./siptorch.py --build-cache
+```
