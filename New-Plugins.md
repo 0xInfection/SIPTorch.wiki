@@ -38,7 +38,9 @@ def inv2543():
     '''
     log = logging.getLogger('inv2543')
     log.info('Testing module: %s' % module_info['test'])
+    # Lets get a SIP message first
     msg = buildreq.makeRequest('INVITE')
+    # Getting components of the SIP message
     mline, head, body = parseSIPMessage(msg)
     # Tweak 1: Remove branch parameter from Via
     head['Via'] = rmallParam(head['Via'])
@@ -89,8 +91,9 @@ The following APIs are exposed for plugins:
     - body - type `str`
 - [`concatMethodxHeaders()`](https://github.com/0xInfection/SIPTorch/blob/cb956ba7e7f6ce6aad697ba2cfe2b3ec7eca1d5a/core/requester/parser.py#L29): Takes in and concats all 3 components, viz. method line, headers and body into one single SIP message with all proper CRLF sequences.
 - [`runPlugin()`](https://github.com/0xInfection/SIPTorch/blob/cb956ba7e7f6ce6aad697ba2cfe2b3ec7eca1d5a/core/plugrun.py#L24): Accepts a SIP message and sends it to the target, and does all other jobs too.
-- [Mutator plugins](https://github.com/0xInfection/SIPTorch/tree/master/mutators): This folder contains a bunch of mutator/tamper scripts that might assist you in your SIP message transforming process.
+- [`Mutator plugins`](https://github.com/0xInfection/SIPTorch/tree/master/mutators): This folder contains a bunch of mutator/tamper scripts that might assist you in your SIP message transforming process.
 
-### Recommendations
-- It is recommended that you use the [`logging`](https://docs.python.org/3/library/logging.ht) library for logging things down. 
-- 
+### Points to Note
+- The `run()` function is mandatory for a plugin to run. You can name your message crafting function anything, however that SIP message should be passed to the `runPlugin()` function.
+- It is recommended that you use the [`logging`](https://docs.python.org/3/library/logging.html) library for logging things down. 
+- Make sure that the index is always built after you add a new module. Its good practice to maintain an updated list of modules within the `modules.json` file.
