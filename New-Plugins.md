@@ -48,11 +48,12 @@ def inv2543():
     head['From'] = rmspcParam(head['From'], 
         param='tag').replace('>', '') + ';user=phone>'
     # Tweak 3: Remove the following headers
-    rmhead = (  'Allow', 
-                'Contact', 
-                'Max-Forwards', 
-                'Content-Length'
-        )
+    rmhead = (  
+        'Allow', 
+        'Contact', 
+        'Max-Forwards', 
+        'Content-Length'
+    )
     for x in rmhead:
         head.pop(x, None)
     # Forming the request message back up
