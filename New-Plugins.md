@@ -72,7 +72,7 @@ def run():
 Lets see what we are doing in this plugin:
 - Initially, we are defining the shebang, author and a few imports.
 - `module_info` is a MUST have variable that defines what the plugin is for:
-    - `category` - Should be any one of the 5 categories. If you're adding a new category, create a new directory under the `modules/` folder and put your folder name to the [`searchpath` here](https://github.com/0xInfection/SIPTorch/blob/master/core/plugrun.py#L105). Also don't forget to add your new category [here](https://github.com/0xInfection/SIPTorch/blob/master/core/plugrun.py#L78).
+    - `category` - Should be any one of the already 5 categories. If you're adding a new category, create a new directory under the `modules/` folder and put your folder name to the [`searchpath` here](https://github.com/0xInfection/SIPTorch/blob/master/core/plugrun.py#L105). Also don't forget to add your new category [here](https://github.com/0xInfection/SIPTorch/blob/master/core/plugrun.py#L78).
     - `test` - Specifies the name of the module test (what it does). 
     - `id` - A short ID value of the plugin.
 - After initializing the logger module, we get a INVITE SIP message from the `buildreq.makeRequest()` function.
