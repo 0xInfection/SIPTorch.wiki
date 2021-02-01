@@ -98,3 +98,4 @@ The following APIs are exposed for plugins:
 - The `run()` function is mandatory for a plugin to run. You can name your message crafting function anything, however that SIP message should be passed to the `runPlugin()` function.
 - It is recommended that you use the [`logging`](https://docs.python.org/3/library/logging.html) library for logging things down. 
 - Make sure that the index is always built after you add a new module. Its good practice to maintain an updated list of modules within the `modules.json` file.
+- It is recommended that you should document what the module does in the function docstring. That helps in keeping things relevant on what a specific module is trying to do.
