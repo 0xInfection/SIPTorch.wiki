@@ -36,18 +36,25 @@ def inv2543():
     should be accepted by RFC 3261 elements that want to maintain
     backwards compatibility.
     '''
+    # The logging functionality
     log = logging.getLogger('inv2543')
     log.info('Testing module: %s' % module_info['test'])
-    # Lets get a SIP message first
+    # Lets prepare a SIP message first
+    # This will return a simple SIP INVITE message
     msg = buildreq.makeRequest('INVITE')
     # Getting components of the SIP message
+    # `mline` is a simple string - the method line
+    # `head` is a dict - of SIP headers
+    # `body` is a string - of the INVITE message body
     mline, head, body = parseSIPMessage(msg)
     # Tweak 1: Remove branch parameter from Via
     head['Via'] = rmallParam(head['Via'])
     # Tweak 2: Remove from tag
     head['From'] = rmspcParam(head['From'], 
         param='tag').replace('>', '') + ';user=phone>'
-    # Tweak 3: Remove the following headers
+    # Tweak 3: Lets remove the following headers since 
+    # we need to support backwards compatibility and the
+    # earlier RFC doesn't support these headers
     rmhead = (  
         'Allow', 
         'Contact', 
@@ -57,6 +64,8 @@ def inv2543():
     for x in rmhead:
         head.pop(x, None)
     # Forming the request message back up
+    # This function can craft back a SIP message from
+    # the method line, header dict and body
     mg = concatMethodxHeaders(mline, head, body=body)
     return mg
 
